@@ -1,0 +1,11 @@
+{
+  "organizer": "0xa4eC933851cc94a95c33803A607356a43488008e",
+  "candidateNames": ["Paper Garden", "City in Light", "Tidal Lines"],
+  "opensInSeconds": 600,
+  "durationSeconds": 1800,
+  "minParticipants": 2,
+  "voters": [
+    "0x81FC2f3938686E9C31fdAEF6A93F99319C893de2",
+    "0xc3E38C05E12c5D8FeBff91F64bBB39b6e46696B3"
+  ]
+}

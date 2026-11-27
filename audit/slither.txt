@@ -1,0 +1,24 @@
+
+Detector: uninitialized-local
+ExpoVote.finalize().highestVotes (contracts/ExpoVote.sol#116) is a local variable never initialized
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-local-variables
+
+Detector: timestamp
+ExpoVote.constructor(string[],uint256,uint256,uint256) (contracts/ExpoVote.sol#54-74) uses timestamp for comparisons
+	Dangerous comparisons:
+	- votingStart <= block.timestamp || votingEnd <= votingStart (contracts/ExpoVote.sol#63)
+ExpoVote.setEligibility(address,bool) (contracts/ExpoVote.sol#76-82) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= startTime (contracts/ExpoVote.sol#78)
+ExpoVote.vote(uint256[]) (contracts/ExpoVote.sol#84-107) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < startTime || block.timestamp >= endTime (contracts/ExpoVote.sol#85)
+ExpoVote.finalize() (contracts/ExpoVote.sol#109-129) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < endTime (contracts/ExpoVote.sol#110)
+ExpoVote.phase() (contracts/ExpoVote.sol#131-136) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < startTime (contracts/ExpoVote.sol#133)
+	- block.timestamp < endTime (contracts/ExpoVote.sol#134)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+. analyzed (1 contracts with 102 detectors), 6 result(s) found

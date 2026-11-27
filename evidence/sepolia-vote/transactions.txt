@@ -1,0 +1,9 @@
+ExpoVote · Sepolia
+Contract: https://sepolia.etherscan.io/address/0x944A2e2e49fCcB4Bf30D8071C83D5e85Cb909249#code
+Deployment: https://sepolia.etherscan.io/tx/0xd78deb0ad68f796673284fa46b9558b4954de57d106b576a1a051c99d79e43b4 (block 12201270)
+Account 2 registration: https://sepolia.etherscan.io/tx/0x89146d6614879b2b95baed449ee637b63b5090d33800f0c58ee2108ac93c38bd (block 12201275)
+Account 3 registration: https://sepolia.etherscan.io/tx/0x06f80f96239179180a9f9285443891c0612329f55bd3ca664077cc8554d269b7 (block 12201290)
+Account 2 ballot — Paper Garden and City in Light: https://sepolia.etherscan.io/tx/0x01093eab8ddf1c9702db5cf87fdc949ca59bce6bd571d7bda2c94e62996a73a4 (block 12201306)
+Account 3 ballot — City in Light: https://sepolia.etherscan.io/tx/0xc7b2163c618bfc7cfa380928de4b118555df4455ff6098e2a66672d1b0d41ecd (block 12201324)
+Finalization: https://sepolia.etherscan.io/tx/0x4e91ce11ba29fab01ec4433303135e454fb3ae5ee7b4ea345f63882ae0b98fec (block 12201353)
+Final result: 2 voters, 3 selections. Paper Garden 1, City in Light 2, Tidal Lines 0. Winner: City in Light.

@@ -1,0 +1,35 @@
+$ npm test -- --no-compile --network hardhat
+> expo-vote@1.0.0 test
+> hardhat test --no-compile --network hardhat
+
+
+
+  ExpoVote
+    ✔ registers voters, casts multiple selections, and awards the most popular work (42ms)
+    ✔ restricts eligibility changes to the organizer and freezes them at opening
+    ✔ rejects ineligible and repeat voters
+    ✔ rejects malformed ballots without consuming the voter's one submission
+    ✔ rejects votes before opening and at the closing timestamp
+    ✔ rejects premature and repeated finalization and preserves the published result
+    ✔ uses the number of voters rather than selections for the award threshold
+    ✔ records an insufficient turnout result when no one votes
+    ✔ awards every tied leader and excludes candidates with fewer votes
+    ✔ finalizes a tie across the full set of 20 candidates
+    ✔ rejects candidate counts outside the range of 2 to 20
+    ✔ rejects an opening time that is not in the future or a closing time before voting
+    ✔ rejects a zero participation threshold
+
+
+  13 passing (651ms)
+
+
+$ npx --no-install hardhat run --network hardhat --no-compile evidence/validation/measure-gas.cjs
+Ballot 1 | candidate IDs [0, 1, 2] | 164541 gas
+Ballot 2 | candidate IDs [3, 4, 5] | 130353 gas
+Ballot 3 | candidate IDs [6, 7, 8] | 130353 gas
+Ballot 4 | candidate IDs [9, 10, 11] | 130353 gas
+Ballot 5 | candidate IDs [12, 13, 14] | 130353 gas
+Ballot 6 | candidate IDs [15, 16, 17] | 130353 gas
+Ballot 7 | candidate IDs [18, 19] | 106995 gas
+Finalize | 20 tied winners | 562657 gas
+Checked all candidate tallies after each ballot. Final state: 7 voters, 20 selections, winner IDs 0 through 19.

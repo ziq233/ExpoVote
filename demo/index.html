@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>ExpoVote | Audience Choice Award</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="frame header-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          ExpoVote
+        </a>
+        <div class="wallet">
+          <span class="network-name"></span>
+          <button class="button button-outline" id="wallet-button" type="button" disabled>Connect wallet</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="frame">
+      <section class="opening" aria-labelledby="title">
+        <div>
+          <h1 id="title">Audience<br>Choice Award</h1>
+          <p>Pick up to three works you’d like to see win. Each selected work gets one vote.</p>
+        </div>
+        <div class="phase-panel">
+          <span class="phase" id="phase">Loading exhibition</span>
+          <span class="phase-detail" id="phase-detail"></span>
+        </div>
+      </section>
+      <p class="error-panel" id="load-error" role="alert" hidden></p>
+      <p class="feedback" id="feedback" role="status" aria-live="polite" hidden></p>
+
+      <div class="layout" id="election" hidden>
+        <section class="ballot" aria-labelledby="ballot-title">
+          <div class="section-heading">
+            <h2 id="ballot-title">Your ballot</h2>
+            <span id="selection-count" class="quiet">0 of 3 selected</span>
+          </div>
+          <form id="ballot-form">
+            <div class="works" id="works"></div>
+            <div class="ballot-actions">
+              <button id="vote-button" type="submit" class="button button-primary" disabled>Cast vote</button>
+              <p class="quiet" id="ballot-note"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="results" aria-labelledby="results-title">
+          <div class="section-heading">
+            <h2 id="results-title">Live results</h2>
+            <span id="participation" class="quiet"></span>
+          </div>
+          <p class="result-summary" id="result-summary"></p>
+          <ol class="tally" id="tally"></ol>
+          <button class="button button-outline" id="finalize-button" type="button" hidden>Finalize results</button>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
