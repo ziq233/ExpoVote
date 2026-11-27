@@ -5,7 +5,7 @@ $ npm test -- --no-compile --network hardhat
 
 
   ExpoVote
-    ✔ registers voters, casts multiple selections, and awards the most popular work (42ms)
+    ✔ registers voters, casts multiple selections, and awards the most popular work
     ✔ restricts eligibility changes to the organizer and freezes them at opening
     ✔ rejects ineligible and repeat voters
     ✔ rejects malformed ballots without consuming the voter's one submission
@@ -20,7 +20,7 @@ $ npm test -- --no-compile --network hardhat
     ✔ rejects a zero participation threshold
 
 
-  13 passing (651ms)
+  13 passing (456ms)
 
 
 $ npx --no-install hardhat run --network hardhat --no-compile evidence/validation/measure-gas.cjs

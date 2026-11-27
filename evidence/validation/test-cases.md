@@ -30,6 +30,18 @@ npx --no-install hardhat run --network hardhat --no-compile evidence/validation/
 | T12 | Reject invalid election schedules. | Attempt deployment with the start set to the latest observed timestamp, then with end equal to start. | Reject a start that is no longer in the future and a zero-length voting window. | Both attempts returned `InvalidSchedule`. | Pass |
 | T13 | Require a positive participation threshold. | Attempt deployment with minimum turnout 0. | Reject the configuration. | The constructor returned `InvalidParticipationThreshold`. | Pass |
 
+## Recount from ballot events
+
+T01 (one winner), T07 (turnout below quorum) and T09 (two tied winners) also ran the [event recount](recount.cjs) against their local contracts. It counts distinct voters and each selection in the `BallotCast` logs, then applies the election's turnout threshold. It compares those results with the finalization event and the stored counts and winners.
+
+Running `npm run recount` repeated the check on the completed Sepolia election, from deployment through finalization. The two ballots contained [0,1] and [1]. [Sepolia receipts](../sepolia-vote/transactions.txt)
+
+```text
+Sepolia blocks 12201270 to 12201353
+2 voters, 3 selections, tallies [1, 2, 0], winner IDs [1]
+Recount matches the finalization event and contract state.
+```
+
 ## Gas at the configured limits
 
 G01 used 20 candidates and a quorum of 7. The first ballot selected IDs [0,1,2] and consumed **164,541 gas**. The next five ballots each selected three previously unselected works and consumed **130,353 gas** each. At that point the participant and selection counters already held nonzero values. The seventh ballot selected the last two works and consumed **106,995 gas**.

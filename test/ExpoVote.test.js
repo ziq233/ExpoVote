@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const { ethers, network } = require("hardhat");
+const { verifyRecount } = require("../evidence/validation/recount.cjs");
 
 const Phase = { Pending: 0n, Voting: 1n, AwaitingFinalization: 2n, Finalized: 3n };
 const Outcome = { Pending: 0n, InsufficientParticipants: 1n, Awarded: 2n };
@@ -109,6 +110,7 @@ describe("ExpoVote", function () {
     assert.equal(await election.phase(), Phase.Finalized);
     assert.equal(await election.outcome(), Outcome.Awarded);
     assert.deepEqual((await election.getWinnerIds()).toArray(), [1n]);
+    await verifyRecount(election, await election.deploymentTransaction().wait(), result);
   });
 
   it("restricts eligibility changes to the organizer and freezes them at opening", async function () {
@@ -202,9 +204,10 @@ describe("ExpoVote", function () {
     assert.equal(await election.totalSelections(), 3n);
 
     await at(endTime);
-    await expectEvent(
+    const result = await expectEvent(
       election.finalize(), election, "ElectionFinalized", [Outcome.InsufficientParticipants, 1n, []],
     );
+    await verifyRecount(election, await election.deploymentTransaction().wait(), result);
     assert.equal(await election.phase(), Phase.Finalized);
     assert.equal(await election.outcome(), Outcome.InsufficientParticipants);
     assert.deepEqual((await election.getWinnerIds()).toArray(), []);
@@ -227,9 +230,10 @@ describe("ExpoVote", function () {
     await (await election.connect(alice).vote([0, 1])).wait();
     await (await election.connect(bob).vote([0, 1, 2])).wait();
     await at(endTime);
-    await expectEvent(
+    const result = await expectEvent(
       election.finalize(), election, "ElectionFinalized", [Outcome.Awarded, 2n, [0n, 1n]],
     );
+    await verifyRecount(election, await election.deploymentTransaction().wait(), result);
     assert.deepEqual((await election.getWinnerIds()).toArray(), [0n, 1n]);
   });
 

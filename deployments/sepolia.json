@@ -400,6 +400,7 @@
     }
   ],
   "transactionHash": "0xd78deb0ad68f796673284fa46b9558b4954de57d106b576a1a051c99d79e43b4",
+  "finalizationTransactionHash": "0x4e91ce11ba29fab01ec4433303135e454fb3ae5ee7b4ea345f63882ae0b98fec",
   "constructorArgs": [
     [
       "Paper Garden",

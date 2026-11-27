@@ -15,6 +15,8 @@ ExpoVote runs an audience choice award for an exhibition. The organizer register
 
 On the completed contract's **Read Contract** tab, `participantCount()` returns `2`, `totalSelections()` returns `3`, and `getWinnerIds()` returns `[1]`. Query `candidates(1)` to look up the winning work.
 
+After `npm ci`, run `npm run recount` to count the published ballots yourself. It reads Sepolia through a public RPC, checks the three tallies against contract storage and compares the winners with the finalization event. No wallet is needed.
+
 ## Setup and tests
 
 Tested with Node.js 22.14.0 and npm 10.9.2. Run these commands in the directory containing `package.json`.
