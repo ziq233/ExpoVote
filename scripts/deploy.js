@@ -40,9 +40,14 @@ async function main() {
     throw new Error("SEPOLIA_DEPLOYER_KEY must belong to the configured organizer.");
   }
   let election;
+  const previouslyHandled = new Set();
   if (process.env.EXPO_VOTE_ACTION === "register") {
-    const { address } = JSON.parse(await readFile(manifest, "utf8"));
+    const { address, transactionHash } = JSON.parse(await readFile(manifest, "utf8"));
     election = await ethers.getContractAt("ExpoVote", address, signer);
+    const creation = await ethers.provider.getTransactionReceipt(transactionHash);
+    if (creation?.contractAddress !== address) throw new Error("Deployment receipt does not match the election.");
+    const changes = await election.queryFilter(election.filters.EligibilityChanged(), creation.blockNumber, "latest");
+    for (const change of changes) previouslyHandled.add(change.args.voter);
   } else {
     const factory = await ethers.getContractFactory("ExpoVote", signer);
     election = await factory.deploy(...args);
@@ -61,10 +66,13 @@ async function main() {
     console.log("Voting opens", new Date(startTime * 1000).toISOString());
     console.log("Voting closes", new Date(endTime * 1000).toISOString());
   }
+  let added = 0;
   for (const voter of addresses) {
-    if (!(await election.eligible(voter))) await (await election.setEligibility(voter, true)).wait();
+    if (previouslyHandled.has(voter) || await election.eligible(voter)) continue;
+    await (await election.setEligibility(voter, true)).wait();
+    added++;
   }
-  console.log("Eligible wallets in the settings", addresses.size);
+  console.log("New voter registrations", added);
 }
 
 main().catch((error) => {

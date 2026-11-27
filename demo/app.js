@@ -32,6 +32,7 @@ let walletChain;
 let snapshot;
 let busy = false;
 let refreshSequence = 0;
+let lastConfirmedBlock = 0;
 
 function node(tag, className, text) {
   const element = document.createElement(tag);
@@ -159,7 +160,7 @@ function render() {
 async function refresh() {
   const sequence = ++refreshSequence;
   const voter = account;
-  const at = { blockTag: await provider.getBlockNumber() };
+  const at = { blockTag: Math.max(lastConfirmedBlock, await provider.getBlockNumber()) };
   const [stage, startTime, endTime, participants, minimum, winnerIds, eligible, hasVoted, ...candidates] =
     await Promise.all([
       election.phase(at),
@@ -255,10 +256,12 @@ async function send(method, args, prompt, confirmation) {
   feedback(prompt);
   const transaction = await election.connect(signer)[method](...args);
   feedback("Waiting for confirmation…");
-  await transaction.wait();
+  const receipt = await transaction.wait();
+  lastConfirmedBlock = receipt.blockNumber;
   selected.clear();
-  await refresh();
-  feedback(confirmation);
+  elements.loadError.after(elements.feedback);
+  feedback(`${confirmation} Transaction: ${receipt.hash}`);
+  await refresh().catch(showReadError);
 }
 
 async function start() {
@@ -269,7 +272,7 @@ async function start() {
   provider = new JsonRpcProvider(network.rpcUrl, network.chainId);
   await provider.getNetwork();
   if (wallet) {
-    const onWalletChange = () => syncWallet().catch((error) => feedback(error.message, true));
+    const onWalletChange = () => syncWallet().catch(showReadError);
     wallet.on("accountsChanged", onWalletChange);
     wallet.on("chainChanged", onWalletChange);
     await onWalletChange();

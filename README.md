@@ -56,7 +56,7 @@ Copy [Sepolia settings](scripts/election.sepolia.json) and point `EXPO_VOTE_ELEC
 2. Export `SEPOLIA_DEPLOYER_KEY` in your shell with the organizer's private key (keep it out of the JSON file), then run `npm run deploy:sepolia` to deploy and register voters.
 3. Run `npm run demo:sepolia -- --latest` and open `http://127.0.0.1:5173` to interact with the new election via MetaMask on Sepolia.
 
-The deployment script saves the contract address to `cache/demo-sepolia-deployment.json` before registering voters. If registration is interrupted, run `npm run register:sepolia` before voting opens to register the remaining wallets.
+The deployment script saves the contract address to `cache/demo-sepolia-deployment.json` before registering voters. If registration is interrupted, run `npm run register:sepolia` before voting opens. It registers listed wallets with no previous eligibility event. Wallets revoked by the organizer stay revoked.
 
 ## Security and limitations
 
